@@ -28,7 +28,7 @@ Sirve para cualquier tema. Hay dos planes de ejemplo, uno de física (`ejemplos/
 
 ## Cómo se avanza
 
-Cada sección tiene una idea central, metas del tipo "deberías poder hacer esto sin mirar" y lecturas con el lugar exacto. Al cerrarla respondes una pregunta nueva por meta, sin pistas. Si las cumples, pasas. Si no, te dice qué falta y qué releer, pero **puedes pasar igualmente**: las metas quedan pendientes. Lo logrado vuelve a preguntarse a los 1, 3, 7, 16 y 35 días.
+Cada sección tiene una idea central, metas del tipo "deberías poder hacer esto sin mirar", lecturas con el lugar exacto y clases universitarias de YouTube. Al cerrarla respondes una pregunta nueva por meta, sin pistas. Si las cumples, pasas. Si no, te dice qué falta y qué releer, pero **puedes pasar igualmente**: las metas quedan pendientes. Lo logrado vuelve a preguntarse a los 1, 3, 7, 16 y 35 días.
 
 ## Agentes
 
@@ -37,7 +37,7 @@ Cada sección tiene una idea central, metas del tipo "deberías poder hacer esto
 | Tutor (la skill `estudiar`) | Conversa: pregunta, da pistas, no da la respuesta | Learning Guide |
 | `lector-de-fuentes` | Indexa tus PDF y apuntes con páginas | Fuentes y citas |
 | `planificador` | Secciones, metas y criterios | Objetivos y lecciones |
-| `bibliotecario` | Busca lecturas y comprueba que existen | Búsqueda de fuentes |
+| `bibliotecario` | Busca lecturas y clases universitarias de YouTube, y comprueba que existen | Búsqueda de fuentes |
 | `evaluador` | Diagnóstico y cierre de sección | Test de diagnóstico |
 | `repasador` | Tarjetas y cuestionarios | Tarjetas y cuestionarios |
 

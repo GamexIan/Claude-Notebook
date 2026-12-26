@@ -97,6 +97,20 @@ class Pruebas(unittest.TestCase):
         malo["secciones"][0]["lecturas"][0]["para"] = "2.1"
         self.assertEqual(len(errores_del_plan(malo)), 3)
 
+    def test_videos(self):
+        video = {
+            "titulo": "t", "profesor": "p", "institucion": "u", "idioma": "inglés",
+            "url": "https://www.youtube.com/watch?v=x", "cubre": "c", "para": "1.1",
+            "comprobada": "https://ocw.mit.edu/x",
+        }
+        plan = copy.deepcopy(PLAN)
+        plan["secciones"][0]["videos"] = [video]
+        self.assertEqual(errores_del_plan(plan), [])
+        for cambio in ({"institucion": ""}, {"comprobada": ""},
+                       {"url": "https://youtube.com.example.org/x"}, {"para": "2.1"}):
+            plan["secciones"][0]["videos"] = [{**video, **cambio}]
+            self.assertEqual(len(errores_del_plan(plan)), 1, cambio)
+
     def test_ejemplos_validos(self):
         planes = list((RAIZ / "ejemplos").glob("*/plan.json"))
         self.assertTrue(planes)

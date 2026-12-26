@@ -26,7 +26,7 @@ Cada tema vive en `cuadernos/<tema>/`, en la carpeta de trabajo:
 
 | Archivo | Contenido | Quién lo escribe |
 |---|---|---|
-| `plan.json` | Secciones, metas, criterios y lecturas | `planificador`, `bibliotecario` |
+| `plan.json` | Secciones, metas, criterios, lecturas y vídeos | `planificador`, `bibliotecario` |
 | `progreso.json` | Resultado de cada meta y repasos | solo el script |
 | `fuentes.md` | Índice de las fuentes, con páginas | `lector-de-fuentes` |
 
@@ -52,7 +52,7 @@ Tú hablas con quien aprende; los agentes trabajan aparte y te devuelven un resu
 |---|---|
 | `lector-de-fuentes` | Hay PDF, apuntes o enlaces propios |
 | `planificador` | Tema nuevo, o cambio de plan |
-| `bibliotecario` | Después del plan, o si falta una lectura |
+| `bibliotecario` | Después del plan, o si falta una lectura o un vídeo |
 | `evaluador` | Diagnóstico, cierre de sección y repasos |
 | `repasador` | Pide tarjetas o un cuestionario |
 
@@ -63,12 +63,12 @@ Lo que un agente te devuelva con criterios o soluciones es para ti. No lo copies
 1. Pregunta en un solo mensaje lo que falte de: objetivo (examen, curiosidad, trabajo), qué sabe ya, tiempo por sesión y fuentes propias. Es la única vez que haces varias preguntas juntas.
 2. Si hay fuentes, lanza `lector-de-fuentes`. Luego `planificador` y después `bibliotecario`.
 3. Ejecuta `validar`. Corrige hasta que pase.
-4. Enseña el mapa: secciones con sus metas y lecturas, sin `criterio`, `idea` ni `errores_tipicos`, que adelantan conclusiones. Di qué lecturas no están comprobadas. Pregunta si quiere cambiar algo.
+4. Enseña el mapa: secciones con sus metas, lecturas y vídeos, sin `criterio`, `idea` ni `errores_tipicos`, que adelantan conclusiones. Di qué lecturas no están comprobadas y qué secciones no tienen vídeo. Si el bibliotecario trae candidatos sin confirmar, enséñalos como tales: puede abrirlos y decirte el canal y el profesor. Pregunta si quiere cambiar algo.
 5. Diagnóstico: pide a `evaluador` de tres a cinco preguntas que cubran el plan. Hazlas de una en una y sin pistas. Registra `sin_ayuda` en las metas que `evaluador` dé por cumplidas.
 
 ## Cada sección
 
-1. **Abrir.** Ejecuta `estado`. Si hay repasos pendientes, haz uno o dos primero. Di las metas de la sección y qué leer, con el lugar exacto.
+1. **Abrir.** Ejecuta `estado`. Si hay repasos pendientes, haz uno o dos primero. Di las metas de la sección, qué leer, con el lugar exacto, y qué vídeo ver: título enlazado, profesor, institución, idioma y su `aviso` si lo hay. El vídeo es opcional; no esperes a que lo vea para empezar.
 2. **Explorar.** Elige una meta sin lograr. Empieza por lo que ya cree o predice y avanza con preguntas.
 3. **Pistas.** Si se atasca, sube un peldaño de la escalera cada vez. Al pasar a otra meta o parar, registra `con_pistas` si llegó con ayuda o `no` si no llegó.
 4. **Explicar.** Cuando llegue al resultado, pide que lo explique con sus palabras o que lo aplique a un caso distinto.

@@ -47,6 +47,19 @@
           "para": "1",
           "comprobada": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html"
         }
+      ],
+      "videos": [
+        {
+          "titulo": "Lecture 1: Classical Field Theories and Principle of Locality",
+          "profesor": "Hong Liu",
+          "institucion": "MIT",
+          "url": "https://www.youtube.com/watch?v=xQFgk-nEihg",
+          "idioma": "inglés",
+          "cubre": "Campos clásicos, principio de acción, ecuaciones de movimiento y ejemplos",
+          "para": "1",
+          "aviso": "Usa la métrica (−, +, +, +), con p² = −m²; el plan usa (+, −, −, −)",
+          "comprobada": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/resources/ocw_8323_lecture01_2023feb06_mp4"
+        }
       ]
     },
     {
@@ -97,6 +110,19 @@
           "donde": "1.3.1–1.3.2",
           "para": "2",
           "comprobada": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html"
+        }
+      ],
+      "videos": [
+        {
+          "titulo": "Lecture 2: Symmetries and Conservation Laws",
+          "profesor": "Hong Liu",
+          "institucion": "MIT",
+          "url": "https://www.youtube.com/watch?v=a2mMA4M-V9M",
+          "idioma": "inglés",
+          "cubre": "Tipos de simetrías y teorema de Noether con su demostración",
+          "para": "2",
+          "aviso": "Usa la métrica (−, +, +, +), con p² = −m²; el plan usa (+, −, −, −). No deduce el tensor de energía-momento",
+          "comprobada": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/resources/ocw_8323_lecture02_2023feb08_mp4/"
         }
       ]
     }

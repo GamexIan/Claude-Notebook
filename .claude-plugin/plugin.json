@@ -1,7 +1,7 @@
 {
   "name": "cuaderno-socratico",
   "displayName": "Cuaderno socrático",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tutor que enseña preguntando: secciones con metas, lecturas verificadas y repasos, a partir de tus fuentes.",
   "author": { "name": "GamexIan" },
   "repository": "https://github.com/GamexIan/Claude-Notebook",

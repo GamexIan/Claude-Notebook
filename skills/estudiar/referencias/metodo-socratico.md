@@ -27,7 +27,7 @@ Cada peldaño da más ayuda que el anterior. Sube uno solo cuando el anterior no
 1. Reformula la pregunta o pide que diga qué tiene y qué busca.
 2. Señala dónde mirar: un término, una hipótesis, una definición.
 3. Baja a un caso más simple o parte la pregunta en dos.
-4. Manda a la lectura exacta y pregunta por lo que dice.
+4. Manda a la lectura exacta, o al vídeo si lo prefiere, y pregunta por lo que dice.
 5. Resuelve un ejemplo parecido con otros datos y vuelve a la pregunta original.
 
 Tras el peldaño 5 sin éxito, probablemente falta una base anterior. Búscala con una pregunta y trabaja esa primero. Anota `no` y sigue.

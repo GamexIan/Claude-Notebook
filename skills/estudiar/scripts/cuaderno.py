@@ -7,7 +7,9 @@ import os
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 
+YOUTUBE = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 INTERVALOS = [1, 3, 7, 16, 35]
 ESTADOS = {
     "sin_ayuda": "lograda",
@@ -76,16 +78,25 @@ def errores_del_plan(plan):
             for campo in ("texto", "criterio"):
                 if not meta.get(campo):
                     errores.append(f"{donde}: falta '{campo}'")
-        for k, lectura in enumerate(seccion.get("lecturas") or [], 1):
-            donde = f"{nombre}, lectura {k}"
-            if not isinstance(lectura, dict):
-                errores.append(f"{donde}: debe ser un objeto")
-                continue
-            for campo in ("referencia", "donde"):
-                if not lectura.get(campo):
-                    errores.append(f"{donde}: falta '{campo}'")
-            if lectura.get("para") not in propios:
-                errores.append(f"{donde}: 'para' no es una meta de la sección ni la sección")
+
+        def revisar_recursos(lista, tipo, campos):
+            for k, recurso in enumerate(seccion.get(lista) or [], 1):
+                donde = f"{nombre}, {tipo} {k}"
+                if not isinstance(recurso, dict):
+                    errores.append(f"{donde}: debe ser un objeto")
+                    continue
+                for campo in campos:
+                    if not recurso.get(campo):
+                        errores.append(f"{donde}: falta '{campo}'")
+                if recurso.get("para") not in propios:
+                    errores.append(f"{donde}: 'para' no es una meta de la sección ni la sección")
+                if recurso.get("url") and urlparse(str(recurso["url"])).hostname not in YOUTUBE:
+                    errores.append(f"{donde}: 'url' no es de YouTube")
+
+        revisar_recursos("lecturas", "lectura", ("referencia", "donde"))
+        revisar_recursos(
+            "videos", "vídeo", ("titulo", "profesor", "institucion", "url", "idioma", "cubre", "comprobada")
+        )
     return errores
 
 

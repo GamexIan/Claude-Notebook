@@ -28,6 +28,19 @@
           "para": "1.1",
           "comprobada": "https://… o apuntes.pdf, p. 17"
         }
+      ],
+      "videos": [
+        {
+          "titulo": "Lecture 2: Symmetries and Conservation Laws",
+          "profesor": "Hong Liu",
+          "institucion": "MIT",
+          "url": "https://www.youtube.com/watch?v=a2mMA4M-V9M",
+          "idioma": "inglés",
+          "cubre": "Teorema de Noether con su demostración",
+          "para": "1",
+          "aviso": "Usa la métrica (−, +, +, +)",
+          "comprobada": "https://ocw.mit.edu/…"
+        }
       ]
     }
   ]
@@ -40,7 +53,8 @@
 - `idea` es la conclusión de la sección: se comenta al cerrarla, no antes.
 - `criterio` dice qué debe contener una respuesta buena. Es para el tutor y el evaluador, no se muestra.
 - `para` es el `id` de la meta a la que ayuda la lectura, o el de la sección.
-- `comprobada` es el enlace o la fuente donde se verificó que existe y que trata eso. Vacío significa sin comprobar, y así se le dice a quien aprende.
+- `comprobada` es el enlace o la fuente donde se verificó que existe y que trata eso. En una lectura, vacío significa sin comprobar, y así se le dice a quien aprende. En un vídeo es obligatorio: sin comprobar no se incluye.
+- `videos` son clases de YouTube de nivel universitario. `para` funciona igual que en las lecturas. `cubre` dice qué trata, según la fuente de `comprobada`. `aviso` es opcional: diferencias de notación, de nivel o partes que no cubre.
 
 ## Estados de una meta
 

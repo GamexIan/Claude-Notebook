@@ -108,7 +108,19 @@
         "Suponer que desde el principio se quería abolir la monarquía: en 1789 casi nadie pedía una república",
         "Confundir que algo ocurriera antes con que fuera la causa"
       ],
-      "lecturas": []
+      "lecturas": [],
+      "videos": [
+        {
+          "titulo": "Lecture 5: The Enlightenment and the Public Sphere",
+          "profesor": "John Merriman",
+          "institucion": "Universidad de Yale",
+          "url": "https://www.youtube.com/watch?v=INGBS1LIBCA",
+          "idioma": "inglés",
+          "cubre": "Cómo circularon las ideas ilustradas en Francia y cómo panfletos y escritos legales desgastaron la autoridad de la monarquía",
+          "para": "3.1",
+          "comprobada": "https://oyc.yale.edu/node/1293"
+        }
+      ]
     }
   ]
 }
