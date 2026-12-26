@@ -5,5 +5,6 @@
   "description": "A tutor that teaches by asking: sections with goals, verified readings, university lectures and spaced reviews, built from your own sources.",
   "author": { "name": "GamexIan" },
   "repository": "https://github.com/GamexIan/Claude-Notebook",
+  "license": "MIT",
   "keywords": ["study", "tutor", "socratic", "learning"]
 }

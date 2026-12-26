@@ -56,3 +56,7 @@ python3 -m unittest discover tests
 claude plugin validate .
 claude --plugin-dir .
 ```
+
+## License
+
+[MIT](LICENSE)
