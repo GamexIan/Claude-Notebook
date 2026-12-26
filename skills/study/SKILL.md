@@ -46,7 +46,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/notebook.py" status notebooks/<topic>
 
 ## Agents
 
-You talk with the learner; the agents work separately and return a result to you. Give them the absolute path of the notebook. If you cannot launch agents, do their work yourself by following their file in `agents/`.
+You talk with the learner; the agents work separately and return a result to you. Give them the absolute path of the notebook. If you cannot launch them, or files do not last between conversations, follow [without-agents.md](references/without-agents.md).
 
 | Agent | When |
 |---|---|

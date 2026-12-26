@@ -1,10 +1,23 @@
 {
   "name": "socratic-notebook",
   "displayName": "Socratic Notebook",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A tutor that teaches by asking: sections with goals, verified readings, university lectures and spaced reviews, built from your own sources.",
-  "author": { "name": "GamexIan" },
+  "author": {
+    "name": "GamexIan",
+    "url": "https://github.com/GamexIan"
+  },
   "repository": "https://github.com/GamexIan/Claude-Notebook",
   "license": "MIT",
-  "keywords": ["study", "tutor", "socratic", "learning"]
+  "keywords": [
+    "study",
+    "tutor",
+    "socratic",
+    "learning"
+  ],
+  "homepage": "https://github.com/GamexIan/Claude-Notebook#readme",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/GamexIan/Claude-Notebook/blob/main/docs/summary.md",
+  "supportUrl": "https://github.com/GamexIan/Claude-Notebook/issues",
+  "privacyPolicyUrl": "https://github.com/GamexIan/Claude-Notebook/blob/main/PRIVACY.md"
 }

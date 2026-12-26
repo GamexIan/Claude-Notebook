@@ -1,6 +1,6 @@
 # What this skill does
 
-Claude Notebook turns Claude into a tutor that teaches by asking. You choose a topic, and instead of explaining it to you, the tutor asks one question at a time until you can explain it yourself. It works for any topic, with or without your own sources, and replies in the language you write in.
+Socratic Notebook turns Claude into a tutor that teaches by asking. You choose a topic, and instead of explaining it to you, the tutor asks one question at a time until you can explain it yourself. It works for any topic, with or without your own sources, and replies in the language you write in.
 
 ## What a study path looks like
 
@@ -30,6 +30,6 @@ If you have not met every goal, the tutor tells you what is missing and what to 
 
 - It does not create audio or video overviews, or hold voice conversations.
 - It cannot watch videos. It chooses lectures from official course pages, and leaves a section without a video if it cannot verify one.
-- It runs in Claude Code and has no interface of its own.
+- It works inside Claude and has no interface of its own.
 
 See the [decision tree](decision-tree.md) for every branch, and the [README](../README.md) to install it.

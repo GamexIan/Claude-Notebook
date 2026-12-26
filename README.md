@@ -1,8 +1,24 @@
-# Claude Notebook
+# Socratic Notebook
 
-A Claude Code plugin (`socratic-notebook`) for learning any topic by answering questions, inspired by Gemini Notebook (formerly NotebookLM) and its Learning Guide. It does not hand you the answer: it asks, gives hints, and checks that you understand before suggesting the next section.
+A tutor that teaches by asking. Choose any topic, and instead of explaining it to you, Claude asks one question at a time until you can explain it yourself. It divides the topic into sections with goals, points you to readings and university lectures, gives hints when you are stuck, and checks what you understand before suggesting the next section.
 
-New here? Read the [summary](docs/summary.md).
+## Examples
+
+- "I want to understand Noether's theorem for an exam. Here are my notes." You get a map of sections built from your notes, a short diagnostic, and then the first question.
+- "Help me learn the causes of the French Revolution by asking me questions." The tutor asks for a position, evidence and the best objection, because the topic has no single right answer.
+- "Continue my notebook." You pick up the section you were in, starting with any reviews due today.
+- "Make flashcards from what I keep getting wrong." You get a file that Anki can import.
+
+## How it works
+
+Each section has a central idea, goals of the form "you should be able to do this without looking", readings with the exact place, and university lectures on YouTube when a verified one exists.
+
+1. The tutor asks, and you do the reasoning. Each hint helps a little more than the last. If you ask for the solution, you first see a similar example. If you still want it, the tutor shows it, but that goal does not count as mastered.
+2. To close a section, you answer one new question per goal, without hints. A separate evaluator, which has not seen the help you received, decides whether you meet it.
+3. If something is missing, the tutor tells you what to reread, but you can still move on. Those goals stay open.
+4. What you master comes back for review after 1, 3, 7, 16 and 35 days.
+
+The tutor replies in the language you write in. More detail: [summary](docs/summary.md) and [decision tree](docs/decision-tree.md).
 
 ## Install
 
@@ -13,50 +29,53 @@ In Claude Code:
 /plugin install socratic-notebook@socratic-notebook
 ```
 
-It needs Python 3 and git.
-
-## Use
+Then start with a topic, or use `continue`, `review` or `progress`:
 
 ```text
 /socratic-notebook:study Noether's theorem
-/socratic-notebook:study continue
-/socratic-notebook:study review
-/socratic-notebook:study progress
 ```
 
-You can provide your own PDFs and notes when you start. The tutor replies in the language you write in. Progress is saved in `notebooks/<topic>/`, in the folder where you open Claude Code, so each person keeps their own notebooks on their own computer.
+It needs Python 3. To try a ready-made plan, copy a folder from `examples/` into `notebooks/` and use `continue`.
 
-There are two example plans, one on physics (`examples/qft-noether`) and one on history (`examples/french-revolution`). To try one, copy its folder into `notebooks/` and use `continue`.
+## Where it works
 
-## How you move forward
+- **Claude Code and Cowork** load everything, including the agents below.
+- **Claude chat** loads the tutor but not the agents, so the tutor does their work itself. Files may not last between conversations: download your notebook before you leave and attach it when you return.
 
-Each section has a central idea, goals of the form "you should be able to do this without looking", readings with the exact place, and university lectures on YouTube. To close a section you answer one new question per goal, without hints. If you meet them, you move on. If not, the tutor tells you what is missing and what to reread, but **you can still move on**: the goals stay open. What you master comes back for review after 1, 3, 7, 16 and 35 days.
+| Agent | What it does |
+|---|---|
+| Tutor (the `study` skill) | Talks with you: asks, gives hints, does not volunteer the answer |
+| `source-reader` | Indexes your PDFs and notes with page numbers |
+| `planner` | Writes the sections, goals and criteria |
+| `librarian` | Finds readings and university lectures, and checks that they exist |
+| `evaluator` | Prepares the diagnostic and decides whether a goal is met |
+| `review-maker` | Creates flashcards and quizzes |
 
-Every decision, branch by branch, is in the [decision tree](docs/decision-tree.md).
+## What it runs and stores
 
-## Agents
+- It runs one local script, `notebook.py`, which uses only the Python standard library and has no network code. It checks the plan, records your progress and calculates review dates.
+- It saves your notebook as files in `notebooks/<topic>/`, in the folder where you are working.
+- Claude may search the web and open public pages to find and check readings and lectures.
+- It has no server, account, analytics or telemetry. See [privacy](PRIVACY.md).
 
-| Agent | What it does | Counterpart in Gemini Notebook |
-|---|---|---|
-| Tutor (the `study` skill) | Talks with you: asks, gives hints, does not give the answer | Learning Guide |
-| `source-reader` | Indexes your PDFs and notes with page numbers | Sources and citations |
-| `planner` | Sections, goals and criteria | Learning objectives and lessons |
-| `librarian` | Finds readings and university lectures on YouTube, and checks that they exist | Source discovery |
-| `evaluator` | Diagnostic and section checks | Diagnostic quiz |
-| `review-maker` | Flashcards and quizzes | Flashcards and quizzes |
+## Limits
 
-The tutor is the main conversation because a subagent cannot hold a dialogue with you. The evaluator is separate so that the hints you received do not influence it. Progress is kept by a script, `notebook.py`, rather than an agent: counting and calculating dates should not depend on a model.
+It can make mistakes, in a question or in a judgment, so check important facts in the readings. It cannot watch videos: it chooses lectures from official course pages. It does not create audio or video overviews.
 
-Not in this version: audio and video overviews, voice conversation, and an interface of its own.
+## Support
+
+[Open an issue](https://github.com/GamexIan/Claude-Notebook/issues) for problems or suggestions.
 
 ## Development
 
 ```bash
 python3 -m unittest discover tests
-claude plugin validate .
+claude plugin validate . --profile directory
 claude --plugin-dir .
 ```
 
-## License
+## About
 
-[MIT](LICENSE)
+Inspired by the Learning Guide in Google's Gemini Notebook. This is an independent project, not affiliated with or endorsed by Google or Anthropic.
+
+[MIT license](LICENSE)
