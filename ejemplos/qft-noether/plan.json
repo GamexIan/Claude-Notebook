@@ -1,0 +1,104 @@
+{
+  "tema": "Campos clásicos y teorema de Noether",
+  "objetivo": "Examen escrito de teoría cuántica de campos",
+  "nivel": "Conoce mecánica lagrangiana y notación de índices",
+  "minutos_por_sesion": 120,
+  "secciones": [
+    {
+      "id": "1",
+      "titulo": "Teoría clásica de campos",
+      "idea": "Un campo es el límite continuo de una cadena de masas y resortes. Su dinámica sale de exigir δS = 0.",
+      "metas": [
+        {
+          "id": "1.1",
+          "texto": "Llevar la cadena discreta de masas y resortes al continuo",
+          "criterio": "Identifica m/a → μ y ka → κ, cambia la suma por una integral y la diferencia entre vecinos por a∂φ/∂x"
+        },
+        {
+          "id": "1.2",
+          "texto": "Deducir las ecuaciones de Euler-Lagrange para un campo",
+          "criterio": "Varía la acción, integra por partes y dice que el término de superficie se anula porque δφ = 0 en la frontera; concluye por ser δφ arbitraria en el interior"
+        },
+        {
+          "id": "1.3",
+          "texto": "Obtener la ecuación de movimiento del escalar real libre",
+          "criterio": "Con L = ½(∂_μφ ∂^μφ − m²φ²) calcula ∂L/∂φ = −m²φ y ∂L/∂(∂_μφ) = ∂^μφ, explica por qué se cancela el ½ y llega a (□ + m²)φ = 0"
+        }
+      ],
+      "errores_tipicos": [
+        "Olvidar que φ aparece dos veces en el término cinético y arrastrar un ½"
+      ],
+      "lecturas": [
+        {
+          "referencia": "Lancaster y Blundell, Quantum Field Theory for the Gifted Amateur",
+          "donde": "1.3–1.4 y 5.1–5.4",
+          "para": "1",
+          "comprobada": "https://find.library.upenn.edu/catalog/9979596046903681"
+        },
+        {
+          "referencia": "Peskin y Schroeder, An Introduction to Quantum Field Theory",
+          "donde": "2.2",
+          "para": "1.2",
+          "comprobada": ""
+        },
+        {
+          "referencia": "David Tong, Quantum Field Theory (apuntes de Cambridge, acceso abierto)",
+          "donde": "1.1",
+          "para": "1",
+          "comprobada": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titulo": "Simetrías y teorema de Noether",
+      "idea": "Cada simetría continua da una corriente conservada y una carga constante.",
+      "metas": [
+        {
+          "id": "2.1",
+          "texto": "Distinguir la variación en el mismo punto, φ′(x) − φ(x), de φ′(x′) − φ(x), y calcular la primera para una traslación",
+          "criterio": "Para un escalar φ′(x′) = φ(x), así que la segunda es cero; con x′ = x + ε expande y obtiene δφ = −ε^μ∂_μφ"
+        },
+        {
+          "id": "2.2",
+          "texto": "Demostrar el teorema de Noether señalando dónde se usa la ecuación de movimiento",
+          "criterio": "Escribe la variación de la acción, usa Euler-Lagrange para agruparla en una divergencia total y concluye ∂_μJ^μ = 0 solo sobre soluciones"
+        },
+        {
+          "id": "2.3",
+          "texto": "Probar que la carga es constante en el tiempo",
+          "criterio": "Integra ∂_μJ^μ = 0 en d³x, pasa la divergencia espacial a la superficie con Gauss y la anula porque el campo se anula en el infinito"
+        },
+        {
+          "id": "2.4",
+          "texto": "Mostrar que J^μ + ∂_νV^{νμ}, con V antisimétrico, también se conserva",
+          "criterio": "∂_μ∂_ν es simétrico y V^{νμ} antisimétrico, por lo que la contracción es cero"
+        }
+      ],
+      "errores_tipicos": [
+        "Confundir δφ en el mismo punto con φ′(x′) − φ(x)",
+        "Creer que la corriente se conserva también fuera de las soluciones"
+      ],
+      "lecturas": [
+        {
+          "referencia": "Lancaster y Blundell, Quantum Field Theory for the Gifted Amateur",
+          "donde": "10.1–10.4",
+          "para": "2",
+          "comprobada": "https://find.library.upenn.edu/catalog/9979596046903681"
+        },
+        {
+          "referencia": "Peskin y Schroeder, An Introduction to Quantum Field Theory",
+          "donde": "2.2",
+          "para": "2.2",
+          "comprobada": ""
+        },
+        {
+          "referencia": "David Tong, Quantum Field Theory (apuntes de Cambridge, acceso abierto)",
+          "donde": "1.3.1–1.3.2",
+          "para": "2",
+          "comprobada": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html"
+        }
+      ]
+    }
+  ]
+}

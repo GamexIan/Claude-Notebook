@@ -1,0 +1,12 @@
+{
+  "name": "cuaderno-socratico",
+  "description": "Marketplace del plugin Cuaderno socrático",
+  "owner": { "name": "GamexIan" },
+  "plugins": [
+    {
+      "name": "cuaderno-socratico",
+      "source": "./",
+      "description": "Tutor que enseña preguntando: secciones con metas, lecturas verificadas y repasos."
+    }
+  ]
+}
