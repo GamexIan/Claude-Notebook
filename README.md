@@ -30,6 +30,8 @@ Sirve para cualquier tema. Hay dos planes de ejemplo, uno de física (`ejemplos/
 
 Cada sección tiene una idea central, metas del tipo "deberías poder hacer esto sin mirar", lecturas con el lugar exacto y clases universitarias de YouTube. Al cerrarla respondes una pregunta nueva por meta, sin pistas. Si las cumples, pasas. Si no, te dice qué falta y qué releer, pero **puedes pasar igualmente**: las metas quedan pendientes. Lo logrado vuelve a preguntarse a los 1, 3, 7, 16 y 35 días.
 
+Todas las decisiones, rama por rama, están en el [árbol de decisiones](docs/arbol-de-decisiones.md).
+
 ## Agentes
 
 | Agente | Qué hace | Equivalente en Gemini Notebook |
