@@ -13,7 +13,7 @@ In Claude Code:
 /plugin install socratic-notebook@socratic-notebook
 ```
 
-It needs Python 3 and, while the repository is private, git access to it.
+It needs Python 3 and git.
 
 ## Use
 
