@@ -1,9 +1,9 @@
 {
-  "name": "cuaderno-socratico",
-  "displayName": "Cuaderno socrático",
-  "version": "0.2.0",
-  "description": "Tutor que enseña preguntando: secciones con metas, lecturas verificadas y repasos, a partir de tus fuentes.",
+  "name": "socratic-notebook",
+  "displayName": "Socratic Notebook",
+  "version": "0.3.0",
+  "description": "A tutor that teaches by asking: sections with goals, verified readings, university lectures and spaced reviews, built from your own sources.",
   "author": { "name": "GamexIan" },
   "repository": "https://github.com/GamexIan/Claude-Notebook",
-  "keywords": ["estudio", "tutor", "socratico", "aprendizaje"]
+  "keywords": ["study", "tutor", "socratic", "learning"]
 }

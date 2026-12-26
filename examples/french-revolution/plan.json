@@ -1,0 +1,126 @@
+{
+  "topic": "Causes of the French Revolution",
+  "purpose": "Curiosity: being able to argue about the topic in conversation",
+  "level": "Secondary school",
+  "minutes_per_session": 45,
+  "sections": [
+    {
+      "id": "1",
+      "title": "An unequal, indebted kingdom",
+      "idea": "In the France of the 1780s, rights and taxes depended on the group and the place a person was born into. That arrangement bred discontent and also kept the king from fixing his finances.",
+      "goals": [
+        {
+          "id": "1.1",
+          "text": "Explain what separated the three estates and why they do not amount to rich, middle class and poor",
+          "criterion": "Names clergy, nobility and third estate, and says that legal status (privileges), not wealth, separated them. Gives at least one example that breaks the equivalence: a bourgeois richer than many nobles, a poor noble or a humble parish priest. States that the third estate was the vast majority (over 90%) and ranged from bankers to peasants."
+        },
+        {
+          "id": "1.2",
+          "text": "Compare the burdens of a peasant with those of a noble, and say what each group in the third estate could find unfair",
+          "criterion": "For the peasant, mentions at least two burdens of different kinds among royal taxes (taille, gabelle), the tithe to the Church and seigneurial dues. Says that the nobility had exemptions, above all from the taille, but does not claim that it paid nothing. Separates the peasant complaint (burdens) from the bourgeois one (reserved honors and offices)."
+        },
+        {
+          "id": "1.3",
+          "text": "Work out why a rich country could have a nearly bankrupt state",
+          "criterion": "Separates the wealth of the country from the revenue of the state. Joins two pieces: spending and debt built up by wars, including the American War of Independence, and revenue limited by exemptions and uneven collection. Explains that interest consumed a large share of spending. Blaming only the luxury of the court does not meet the goal."
+        }
+      ],
+      "common_errors": [
+        "Thinking that the third estate was only the poor",
+        "Thinking that nobles and clergy paid absolutely nothing",
+        "Blaming the bankruptcy on Marie Antoinette's spending: the court was a small share compared with the debt",
+        "Picturing every peasant as a serf: serfdom was already residual"
+      ],
+      "readings": [
+        {
+          "reference": "Estates-General of 1789, World History Encyclopedia (open access)",
+          "where": "“Background: The Kingdom Unravels”",
+          "for": "1",
+          "verified": "https://www.worldhistory.org/Estates-General_of_1789"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "From lack of money to political crisis",
+      "idea": "Between 1787 and 1789, a money problem became a dispute over who should decide, just as bread was at its most expensive.",
+      "goals": [
+        {
+          "id": "2.1",
+          "text": "Reconstruct the chain from the debt to the calling of the Estates-General, saying why each step causes the next",
+          "criterion": "Orders and links: unsustainable debt; proposal of a tax that the privileged would also pay (Calonne, 1787); rejection by the notables and the parlements, which argue that only the Estates-General can approve it; the king, out of credit, calls them in 1788 for 1789. Each step has its reason. Names and exact dates are not required. Without the resistance of the privileged, it does not meet the goal."
+        },
+        {
+          "id": "2.2",
+          "text": "Calculate the result of a vote by estate and a vote by head, and explain why the difference set off the conflict of 1789",
+          "criterion": "By estate there are three votes, and clergy and nobility can win 2 to 1. By head, with the third estate doubled (about 600 deputies against about 300 and 300), it is nearly a tie and some support from the clergy or nobility is enough to win. Concludes that doubling the deputies is useless if the vote is by estate and that the dispute was about who represented the nation; links it to the National Assembly of June 1789."
+        },
+        {
+          "id": "2.3",
+          "text": "Explain how a bad harvest affects a city family and an artisan who sells cloth",
+          "criterion": "Follows the chain: the bad harvest of 1788 makes bread more expensive, and bread already took a large part of the budget of ordinary people; the family stops buying other things; the artisan sells less and loses income or work just when bread costs more. Adds that this mobilized people in 1789."
+        },
+        {
+          "id": "2.4",
+          "text": "Sort the debt, the privileges, the harvest of 1788 and the dispute over voting into underlying causes and triggers, justifying each one",
+          "criterion": "Gives a criterion for telling them apart: an underlying cause acts over a long time and creates the vulnerability; a trigger explains why it breaks out then. Privileges as underlying; harvest and voting dispute as triggers. The debt is accepted in either group if justified (built up over decades, acute crisis in 1787-1788). The justification counts, not only the label."
+        }
+      ],
+      "common_errors": [
+        "Thinking that the revolution began with the storming of the Bastille, with no earlier political crisis",
+        "Thinking that the king called the Estates-General to grant democracy rather than to fix his finances",
+        "Assuming that the privileged always defended the king: their resistance opened the crisis",
+        "Thinking that hunger is enough to explain it: there had been bad harvests before without a revolution"
+      ],
+      "readings": [
+        {
+          "reference": "Estates-General of 1789, World History Encyclopedia (open access)",
+          "where": "“Elections & Grievances” and “The Estates-General Convenes”",
+          "for": "2",
+          "verified": "https://www.worldhistory.org/Estates-General_of_1789"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Which cause weighed most?",
+      "idea": "No single cause is enough. A good argument says what each one explains, what it leaves unexplained and how they combine.",
+      "goals": [
+        {
+          "id": "3.1",
+          "text": "Argue whether Enlightenment ideas caused the revolution or gave words to a discontent that already existed",
+          "criterion": "Takes a position, which may be intermediate. Cites at least one specific idea (sovereignty of the nation, equality before the law, criticism of privilege) and links it to an event or text of 1789, such as Sieyès's “What Is the Third Estate?”, the National Assembly or the Declaration of Rights. Answers the best objection to their position: if they defend the ideas, that many people did not read the philosophers or had material motives; if they play them down, that earlier crises and famines had no program of rights."
+        },
+        {
+          "id": "3.2",
+          "text": "Test a cause by imagining it missing: what would have changed and what would not",
+          "criterion": "Chooses a cause already seen and removes it, leaving the others. Names one specific effect that weakens or disappears and another that would remain, with the mechanism (for example, without debt the king does not need to call the Estates-General, but complaints about privilege remain). Acknowledges that it is a conjecture and draws a conclusion about the weight of that cause."
+        },
+        {
+          "id": "3.3",
+          "text": "Defend in about two minutes which cause or combination weighed most, and answer one objection",
+          "criterion": "Contains four things: a clear position in one sentence; at least two specific, correct pieces of evidence from sections 1 and 2; an explanation of how that evidence leads to the revolution, not a mere list; and the best objection, that is, another cause their position explains poorly, with an answer that concedes or qualifies something. Any conclusion supported this way is valid. “It was all of them” meets the goal only if it says how they combine or what role each one played."
+        }
+      ],
+      "common_errors": [
+        "Listing causes without saying how they connect",
+        "Thinking that the revolution was inevitable because we know it happened",
+        "Assuming that people wanted to abolish the monarchy from the start: in 1789 almost nobody called for a republic",
+        "Confusing something that happened earlier with something that was the cause"
+      ],
+      "readings": [],
+      "videos": [
+        {
+          "title": "Lecture 5: The Enlightenment and the Public Sphere",
+          "instructor": "John Merriman",
+          "institution": "Yale University",
+          "url": "https://www.youtube.com/watch?v=INGBS1LIBCA",
+          "language": "English",
+          "covers": "How Enlightenment ideas circulated in France, and how pamphlets and legal briefs wore down the authority of the monarchy",
+          "for": "3.1",
+          "verified": "https://oyc.yale.edu/node/1293"
+        }
+      ]
+    }
+  ]
+}

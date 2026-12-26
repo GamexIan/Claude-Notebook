@@ -1,0 +1,130 @@
+{
+  "topic": "Classical fields and Noether's theorem",
+  "purpose": "Written exam in quantum field theory",
+  "level": "Knows Lagrangian mechanics and index notation",
+  "minutes_per_session": 120,
+  "sections": [
+    {
+      "id": "1",
+      "title": "Classical field theory",
+      "idea": "A field is the continuum limit of a chain of masses and springs. Its dynamics come from requiring δS = 0.",
+      "goals": [
+        {
+          "id": "1.1",
+          "text": "Take the discrete chain of masses and springs to the continuum",
+          "criterion": "Identifies m/a → μ and ka → κ, replaces the sum with an integral and the difference between neighbors with a∂φ/∂x"
+        },
+        {
+          "id": "1.2",
+          "text": "Derive the Euler-Lagrange equations for a field",
+          "criterion": "Varies the action, integrates by parts and says that the surface term vanishes because δφ = 0 on the boundary; concludes because δφ is arbitrary in the interior"
+        },
+        {
+          "id": "1.3",
+          "text": "Obtain the equation of motion of the free real scalar",
+          "criterion": "With L = ½(∂_μφ ∂^μφ − m²φ²), calculates ∂L/∂φ = −m²φ and ∂L/∂(∂_μφ) = ∂^μφ, explains why the ½ cancels and reaches (□ + m²)φ = 0"
+        }
+      ],
+      "common_errors": [
+        "Forgetting that φ appears twice in the kinetic term and carrying a stray ½"
+      ],
+      "readings": [
+        {
+          "reference": "Lancaster and Blundell, Quantum Field Theory for the Gifted Amateur",
+          "where": "1.3–1.4 and 5.1–5.4",
+          "for": "1",
+          "verified": "https://find.library.upenn.edu/catalog/9979596046903681"
+        },
+        {
+          "reference": "Peskin and Schroeder, An Introduction to Quantum Field Theory",
+          "where": "2.2",
+          "for": "1.2",
+          "verified": ""
+        },
+        {
+          "reference": "David Tong, Quantum Field Theory (Cambridge lecture notes, open access)",
+          "where": "1.1",
+          "for": "1",
+          "verified": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Lecture 1: Classical Field Theories and Principle of Locality",
+          "instructor": "Hong Liu",
+          "institution": "MIT",
+          "url": "https://www.youtube.com/watch?v=xQFgk-nEihg",
+          "language": "English",
+          "covers": "Classical fields, the action principle, equations of motion and examples",
+          "for": "1",
+          "note": "Uses the metric (−, +, +, +), with p² = −m²; this plan uses (+, −, −, −)",
+          "verified": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/resources/ocw_8323_lecture01_2023feb06_mp4"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Symmetries and Noether's theorem",
+      "idea": "Each continuous symmetry gives a conserved current and a constant charge.",
+      "goals": [
+        {
+          "id": "2.1",
+          "text": "Tell the variation at the same point, φ′(x) − φ(x), apart from φ′(x′) − φ(x), and calculate the first for a translation",
+          "criterion": "For a scalar φ′(x′) = φ(x), so the second is zero; with x′ = x + ε, expands and obtains δφ = −ε^μ∂_μφ"
+        },
+        {
+          "id": "2.2",
+          "text": "Prove Noether's theorem and point out where the equation of motion is used",
+          "criterion": "Writes the variation of the action, uses Euler-Lagrange to gather it into a total divergence and concludes ∂_μJ^μ = 0 only on solutions"
+        },
+        {
+          "id": "2.3",
+          "text": "Prove that the charge is constant in time",
+          "criterion": "Integrates ∂_μJ^μ = 0 over d³x, moves the spatial divergence to the surface with Gauss and sets it to zero because the field, and with it the current, vanishes at infinity"
+        },
+        {
+          "id": "2.4",
+          "text": "Show that J^μ + ∂_νV^{νμ}, with V antisymmetric, is also conserved",
+          "criterion": "∂_μ∂_ν is symmetric and V^{νμ} antisymmetric, so the contraction is zero"
+        }
+      ],
+      "common_errors": [
+        "Confusing δφ at the same point with φ′(x′) − φ(x)",
+        "Thinking that the current is also conserved away from solutions"
+      ],
+      "readings": [
+        {
+          "reference": "Lancaster and Blundell, Quantum Field Theory for the Gifted Amateur",
+          "where": "10.1–10.4",
+          "for": "2",
+          "verified": "https://find.library.upenn.edu/catalog/9979596046903681"
+        },
+        {
+          "reference": "Peskin and Schroeder, An Introduction to Quantum Field Theory",
+          "where": "2.2",
+          "for": "2.2",
+          "verified": ""
+        },
+        {
+          "reference": "David Tong, Quantum Field Theory (Cambridge lecture notes, open access)",
+          "where": "1.3.1–1.3.2",
+          "for": "2",
+          "verified": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S1.html"
+        }
+      ],
+      "videos": [
+        {
+          "title": "Lecture 2: Symmetries and Conservation Laws",
+          "instructor": "Hong Liu",
+          "institution": "MIT",
+          "url": "https://www.youtube.com/watch?v=a2mMA4M-V9M",
+          "language": "English",
+          "covers": "Types of symmetry, and Noether's theorem with its proof",
+          "for": "2",
+          "note": "Uses the metric (−, +, +, +), with p² = −m²; this plan uses (+, −, −, −). Does not derive the energy-momentum tensor",
+          "verified": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/resources/ocw_8323_lecture02_2023feb08_mp4/"
+        }
+      ]
+    }
+  ]
+}

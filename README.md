@@ -1,53 +1,55 @@
 # Claude Notebook
 
-Plugin de Claude Code (`cuaderno-socratico`) para aprender cualquier tema a base de preguntas, inspirado en Gemini Notebook (antes NotebookLM) y su Learning Guide. No te da la respuesta: te pregunta, te da pistas y comprueba que lo entiendes antes de proponerte la siguiente sección.
+A Claude Code plugin (`socratic-notebook`) for learning any topic by answering questions, inspired by Gemini Notebook (formerly NotebookLM) and its Learning Guide. It does not hand you the answer: it asks, gives hints, and checks that you understand before suggesting the next section.
 
-## Instalar
+New here? Read the [summary](docs/summary.md).
 
-En Claude Code:
+## Install
+
+In Claude Code:
 
 ```text
 /plugin marketplace add GamexIan/Claude-Notebook
-/plugin install cuaderno-socratico@cuaderno-socratico
+/plugin install socratic-notebook@socratic-notebook
 ```
 
-Necesita Python 3 y, mientras el repositorio sea privado, que tu git tenga acceso a él.
+It needs Python 3 and, while the repository is private, git access to it.
 
-## Usar
+## Use
 
 ```text
-/cuaderno-socratico:estudiar teorema de Noether
-/cuaderno-socratico:estudiar continuar
-/cuaderno-socratico:estudiar repasar
-/cuaderno-socratico:estudiar avance
+/socratic-notebook:study Noether's theorem
+/socratic-notebook:study continue
+/socratic-notebook:study review
+/socratic-notebook:study progress
 ```
 
-Puedes dar tus PDF y apuntes al empezar. El avance se guarda en `cuadernos/<tema>/`, en la carpeta donde abras Claude Code.
+You can provide your own PDFs and notes when you start. The tutor replies in the language you write in. Progress is saved in `notebooks/<topic>/`, in the folder where you open Claude Code, so each person keeps their own notebooks on their own computer.
 
-Sirve para cualquier tema. Hay dos planes de ejemplo, uno de física (`ejemplos/qft-noether`) y otro de historia (`ejemplos/revolucion-francesa`). Para probarlos, copia la carpeta dentro de `cuadernos/` y usa `continuar`. Cada persona tiene sus cuadernos en su propio equipo.
+There are two example plans, one on physics (`examples/qft-noether`) and one on history (`examples/french-revolution`). To try one, copy its folder into `notebooks/` and use `continue`.
 
-## Cómo se avanza
+## How you move forward
 
-Cada sección tiene una idea central, metas del tipo "deberías poder hacer esto sin mirar", lecturas con el lugar exacto y clases universitarias de YouTube. Al cerrarla respondes una pregunta nueva por meta, sin pistas. Si las cumples, pasas. Si no, te dice qué falta y qué releer, pero **puedes pasar igualmente**: las metas quedan pendientes. Lo logrado vuelve a preguntarse a los 1, 3, 7, 16 y 35 días.
+Each section has a central idea, goals of the form "you should be able to do this without looking", readings with the exact place, and university lectures on YouTube. To close a section you answer one new question per goal, without hints. If you meet them, you move on. If not, the tutor tells you what is missing and what to reread, but **you can still move on**: the goals stay open. What you master comes back for review after 1, 3, 7, 16 and 35 days.
 
-Todas las decisiones, rama por rama, están en el [árbol de decisiones](docs/arbol-de-decisiones.md).
+Every decision, branch by branch, is in the [decision tree](docs/decision-tree.md).
 
-## Agentes
+## Agents
 
-| Agente | Qué hace | Equivalente en Gemini Notebook |
+| Agent | What it does | Counterpart in Gemini Notebook |
 |---|---|---|
-| Tutor (la skill `estudiar`) | Conversa: pregunta, da pistas, no da la respuesta | Learning Guide |
-| `lector-de-fuentes` | Indexa tus PDF y apuntes con páginas | Fuentes y citas |
-| `planificador` | Secciones, metas y criterios | Objetivos y lecciones |
-| `bibliotecario` | Busca lecturas y clases universitarias de YouTube, y comprueba que existen | Búsqueda de fuentes |
-| `evaluador` | Diagnóstico y cierre de sección | Test de diagnóstico |
-| `repasador` | Tarjetas y cuestionarios | Tarjetas y cuestionarios |
+| Tutor (the `study` skill) | Talks with you: asks, gives hints, does not give the answer | Learning Guide |
+| `source-reader` | Indexes your PDFs and notes with page numbers | Sources and citations |
+| `planner` | Sections, goals and criteria | Learning objectives and lessons |
+| `librarian` | Finds readings and university lectures on YouTube, and checks that they exist | Source discovery |
+| `evaluator` | Diagnostic and section checks | Diagnostic quiz |
+| `review-maker` | Flashcards and quizzes | Flashcards and quizzes |
 
-El tutor es la conversación principal porque un subagente no puede dialogar contigo. El evaluador va aparte para que no le influyan las pistas que ya recibiste. El avance lo lleva un script, `cuaderno.py`, y no un agente: contar y calcular fechas no debe depender de un modelo.
+The tutor is the main conversation because a subagent cannot hold a dialogue with you. The evaluator is separate so that the hints you received do not influence it. Progress is kept by a script, `notebook.py`, rather than an agent: counting and calculating dates should not depend on a model.
 
-Fuera de esta versión: resúmenes de audio y vídeo, conversación por voz e interfaz propia.
+Not in this version: audio and video overviews, voice conversation, and an interface of its own.
 
-## Desarrollo
+## Development
 
 ```bash
 python3 -m unittest discover tests

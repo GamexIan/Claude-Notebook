@@ -1,12 +1,12 @@
 {
-  "name": "cuaderno-socratico",
-  "description": "Marketplace del plugin Cuaderno socrático",
+  "name": "socratic-notebook",
+  "description": "Marketplace for the Socratic Notebook plugin",
   "owner": { "name": "GamexIan" },
   "plugins": [
     {
-      "name": "cuaderno-socratico",
+      "name": "socratic-notebook",
       "source": "./",
-      "description": "Tutor que enseña preguntando: secciones con metas, lecturas verificadas y repasos."
+      "description": "A tutor that teaches by asking: sections with goals, verified readings, university lectures and spaced reviews."
     }
   ]
 }
