@@ -8,6 +8,7 @@
   "purpose": "Two-hour written exam",
   "level": "Knows Lagrangian mechanics",
   "minutes_per_session": 120,
+  "timezone": "Europe/Paris",
   "sections": [
     {
       "id": "1",
@@ -47,6 +48,7 @@
 }
 ```
 
+- `timezone` is the learner's time zone, as an IANA name. It decides which day a result and a review fall on. It is optional: without it, the script uses the computer's date, which may be a day off if the computer runs in another time zone.
 - Each `id` is unique and never reused: progress is stored by `id`.
 - `text` starts with an observable verb (derive, calculate, compare). "Understand" and "know" do not work. It is shown from the start, so it must not contain the answer.
 - `idea` is the conclusion of the section: discuss it when closing the section, not before.

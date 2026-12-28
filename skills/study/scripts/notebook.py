@@ -5,9 +5,10 @@ import argparse
 import json
 import os
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo, available_timezones
 
 YOUTUBE = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 INTERVALS = [1, 3, 7, 16, 35]
@@ -32,6 +33,15 @@ def read_json(path):
         raise NotebookError(f"{path} is not valid JSON: {e}") from None
 
 
+def today_in(timezone, now=None):
+    """The learner's date. The computer may run in another time zone, such as UTC."""
+    # Windows may have no time zone database: use the computer's date there.
+    if not timezone or not available_timezones():
+        return date.today()
+    zone = ZoneInfo(timezone)
+    return now.astimezone(zone).date() if now else datetime.now(zone).date()
+
+
 def plan_errors(plan):
     if not isinstance(plan, dict):
         return ["the plan must be an object"]
@@ -39,6 +49,11 @@ def plan_errors(plan):
     for field in ("topic", "purpose"):
         if not plan.get(field):
             errors.append(f"missing '{field}'")
+    timezone = plan.get("timezone")
+    if timezone:
+        known = available_timezones()
+        if known and timezone not in known:
+            errors.append(f"unknown 'timezone': {timezone} (use a name such as Europe/Paris)")
     sections = plan.get("sections")
     if not isinstance(sections, list) or not sections:
         return errors + ["missing 'sections'"]
@@ -104,11 +119,11 @@ def plan_errors(plan):
 class Notebook:
     def __init__(self, folder, today=None):
         self.folder = Path(folder)
-        self.today = today or date.today()
         self.plan = read_json(self.folder / "plan.json")
         errors = plan_errors(self.plan)
         if errors:
             raise NotebookError("plan.json has errors:\n- " + "\n- ".join(errors))
+        self.today = today or today_in(self.plan.get("timezone"))
         self.sections = self.plan["sections"]
         self.goals = {g["id"]: g for s in self.sections for g in s["goals"]}
         self.path = self.folder / "progress.json"
@@ -143,6 +158,10 @@ class Notebook:
             f"The current section ({self.progress['current_section']}) is no longer in the plan"
         )
 
+    def finished(self):
+        # A section added after the end reopens the plan.
+        return self.progress["finished"] and self.current_index() + 1 == len(self.sections)
+
     def open_goals(self, section):
         return [g for g in section["goals"] if self.goal_state(g["id"]) != "mastered"]
 
@@ -175,6 +194,8 @@ class Notebook:
         return new
 
     def advance(self, skip=False):
+        if self.finished():
+            return None
         i = self.current_index()
         missing = [g["id"] for g in self.open_goals(self.sections[i])]
         if missing and not skip:
@@ -183,9 +204,8 @@ class Notebook:
                 "Use --skip if the learner prefers to move on."
             )
         is_last = i + 1 == len(self.sections)
-        if is_last:
-            self.progress["finished"] = True
-        else:
+        self.progress["finished"] = is_last
+        if not is_last:
             self.progress["current_section"] = self.sections[i + 1]["id"]
         self.log(section=self.sections[i]["id"], result="skipped" if missing else "completed")
         self.save()
@@ -195,12 +215,13 @@ class Notebook:
         i = self.current_index()
         mastered = sum(self.goal_state(g) == "mastered" for g in self.goals)
         lines = [f"{self.plan['topic']}: {mastered} of {len(self.goals)} goals mastered"]
-        if self.progress["finished"]:
+        finished = self.finished()
+        if finished:
             lines.append("Reached the end of the plan")
         for k, section in enumerate(self.sections):
             total = len(section["goals"])
             done = total - len(self.open_goals(section))
-            marker = ">" if k == i and not self.progress["finished"] else " "
+            marker = ">" if k == i and not finished else " "
             lines.append(f"{marker} {section['id']}. {section['title']} ({done}/{total})")
             if k <= i or done:
                 for goal in section["goals"]:
@@ -240,7 +261,7 @@ def main(argv=None):
             if following:
                 print(f"Now: {following['id']}. {following['title']}")
             else:
-                print("That was the last section")
+                print("That was the last section: the plan is finished")
         else:
             goals = notebook.reviews()
             print("\n".join(f"{g['id']} {g['text']}" for g in goals) or "Nothing to review today")

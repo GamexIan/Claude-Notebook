@@ -10,7 +10,7 @@ Read the goals you are asked about and their criterion in `plan.json`. Consult `
 
 ## If you are asked for questions
 
-Write one per goal. It may have parts. It must require applying or reasoning, not repeating a definition, and differ from the ones you are told were already used. It must not hint at the answer. In a diagnostic, choose goals spread across the plan. Solve each question before returning it.
+Write one per goal. It may have parts. It must require applying or reasoning, not repeating a definition, and differ from the ones you are told were already used. It must not hint at the answer. In a diagnostic, choose goals spread across the plan, in plan order, and start with an accessible one. Use only terms that the plan's `level` takes for granted, or define them in the question. Solve each question before returning it.
 
 Return: goal id, question, and separately, marked **for the tutor only**, what the answer must contain.
 

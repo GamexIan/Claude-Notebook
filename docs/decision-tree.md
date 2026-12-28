@@ -13,7 +13,7 @@ D -- Yes --> E["Source reader: indexes them with pages"]:::step --> F
 D -- No --> F["Planner: sections and goals<br/>Librarian: readings and videos"]:::step
 F --> G{Are you happy with the map?}:::decision
 G -- No, change it --> F
-G -- Yes --> H["Diagnostic: 3 to 5 questions, no hints.<br/>What you already know is mastered"]:::step
+G -- Yes --> H["Diagnostic: 3 to 5 questions, no hints.<br/>What you already know is mastered.<br/>If you do not know one, it stops there"]:::step
 B -- Yes --> I{Any reviews due today?}:::decision
 H --> I
 I -- Yes --> R([Go to 4. Review]):::jump

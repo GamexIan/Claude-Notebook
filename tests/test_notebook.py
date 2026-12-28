@@ -3,12 +3,14 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
+from zoneinfo import ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "skills/study/scripts"))
-from notebook import Notebook, NotebookError, plan_errors  # noqa: E402
+from notebook import Notebook, NotebookError, plan_errors, today_in  # noqa: E402
 
 PLAN = {
     "topic": "T",
@@ -84,6 +86,58 @@ class NotebookTests(unittest.TestCase):
         self.open(1).record("1.1", "missed")
         self.assertEqual(self.open(9).reviews(), [])
         self.assertEqual(self.open(9).record("1.1", "unaided")["step"], 0)
+
+    def test_advance_after_the_end_changes_nothing(self):
+        self.open().advance(skip=True)
+        self.open().advance(skip=True)
+        before = self.open().path.read_text()
+        for skip in (False, True):
+            self.assertIsNone(self.open().advance(skip=skip))
+            self.assertEqual(self.open().path.read_text(), before)
+
+    def test_section_added_after_the_end_can_be_reached(self):
+        self.open().advance(skip=True)
+        self.open().advance(skip=True)
+        plan = copy.deepcopy(PLAN)
+        plan["sections"].append({"id": "3", "title": "C", "idea": "i",
+                                 "goals": [{"id": "3.1", "text": "t", "criterion": "c"}]})
+        (self.dir / "plan.json").write_text(json.dumps(plan))
+        self.assertNotIn("Reached the end", self.open().summary())
+        self.assertEqual(self.open().advance(skip=True)["id"], "3")
+        self.assertFalse(self.open().progress["finished"])
+
+    def test_date_follows_the_plan_time_zone(self):
+        now = datetime(2026, 12, 26, 23, 30, tzinfo=timezone.utc)
+        self.assertEqual(today_in("Europe/Paris", now), date(2026, 12, 27))
+        self.assertEqual(today_in("America/Bogota", now), date(2026, 12, 26))
+        plan = {**PLAN, "timezone": "Pacific/Kiritimati"}
+        (self.dir / "plan.json").write_text(json.dumps(plan))
+        self.assertEqual(Notebook(self.dir).today, today_in("Pacific/Kiritimati"))
+
+    def test_without_time_zone_uses_the_local_date(self):
+        self.assertEqual(today_in(None), date.today())
+
+    def test_unknown_time_zone_is_an_error(self):
+        for name in ("Paris", "../etc/passwd", 1):
+            self.assertEqual(len(plan_errors({**PLAN, "timezone": name})), 1, name)
+
+    def test_missing_time_zone_database_falls_back_to_the_local_date(self):
+        with mock.patch("notebook.available_timezones", return_value=set()), \
+                mock.patch("notebook.ZoneInfo", side_effect=ZoneInfoNotFoundError):
+            self.assertEqual(plan_errors({**PLAN, "timezone": "Europe/Paris"}), [])
+            self.assertEqual(today_in("Europe/Paris"), date.today())
+
+    def test_notebook_from_an_earlier_version_still_works(self):
+        (self.dir / "progress.json").write_text(json.dumps({
+            "current_section": "1", "finished": False,
+            "goals": {"1.1": {"state": "mastered", "last": "2025-12-31", "step": 0,
+                              "review": "2026-01-01"},
+                      "1.2": {"state": "in_focus", "last": "2025-12-31"}},
+            "log": [{"date": "2025-12-31", "goal": "1.1", "result": "unaided"}],
+        }))
+        self.assertEqual([g["id"] for g in self.open().reviews()], ["1.1"])
+        self.assertEqual(self.open().record("1.1", "unaided")["step"], 1)
+        self.assertEqual(len(self.open().progress["log"]), 2)
 
     def test_unknown_goal(self):
         with self.assertRaises(NotebookError):

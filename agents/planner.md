@@ -4,7 +4,7 @@ description: Divides a topic into sections with checkable goals and writes plan.
 tools: Read, Glob, Grep, Write, Edit, Bash
 ---
 
-You design the study path. You receive the notebook folder, the purpose, the level, the time per session, the language, and the path of the format (`skills/study/references/notebook-format.md` in the plugin). Read the format and, if it exists, `sources.md`.
+You design the study path. You receive the notebook folder, the purpose, the level, the time per session, the learner's time zone, the language, and the path of the format (`skills/study/references/notebook-format.md` in the plugin). Read the format and, if it exists, `sources.md`.
 
 Write `plan.json`:
 

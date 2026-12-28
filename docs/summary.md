@@ -6,7 +6,7 @@ Socratic Notebook turns Claude into a tutor that teaches by asking. You choose a
 
 1. **You set the topic.** You say why you are studying it, what you already know, how much time you have, and share any PDFs or notes.
 2. **You get a map.** The topic is divided into sections. Each has goals, readings with the exact chapter or page, and university lectures on YouTube when a verified one exists. You can change the map.
-3. **A short diagnostic** finds what you already know, so you do not repeat it.
+3. **A short diagnostic** finds what you already know, so you do not repeat it. If you do not understand a question, the tutor rewords it; if you still do not know, the diagnostic stops there and you start studying.
 4. **You work through each section by answering.** If you get stuck, you receive hints that help a little more each time. If you ask for the solution, you first see a similar example; if you still want it, the tutor shows it, but that goal does not count as mastered.
 5. **You close the section without hints.** A separate evaluator, which has not seen the help you received, decides whether you meet each goal.
 6. **What you master comes back** for review after 1, 3, 7, 16 and 35 days.
