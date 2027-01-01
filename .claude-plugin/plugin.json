@@ -1,7 +1,7 @@
 {
   "name": "socratic-notebook",
   "displayName": "Socratic Notebook",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "A tutor that teaches by asking: sections with goals, verified readings, university lectures and spaced reviews, built from your own sources.",
   "author": {
     "name": "GamexIan",

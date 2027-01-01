@@ -14,7 +14,8 @@ D -- No --> F["Planner: sections and goals<br/>Librarian: readings and videos"]:
 F --> G{Are you happy with the map?}:::decision
 G -- No, change it --> F
 G -- Yes --> H["Diagnostic: 3 to 5 questions, no hints.<br/>What you already know is mastered.<br/>If you do not know one, it stops there"]:::step
-B -- Yes --> I{Any reviews due today?}:::decision
+B -- Yes, one --> I{Any reviews due today?}:::decision
+B -- Yes, several --> P["Overview: nearest exam first.<br/>The tutor suggests a subject, you choose"]:::step --> I
 H --> I
 I -- Yes --> R([Go to 4. Review]):::jump
 I -- No --> S([Go to 2. Study the section]):::jump

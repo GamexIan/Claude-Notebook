@@ -4,7 +4,7 @@ description: Divides a topic into sections with checkable goals and writes plan.
 tools: Read, Glob, Grep, Write, Edit, Bash
 ---
 
-You design the study path. You receive the notebook folder, the purpose, the level, the time per session, the learner's time zone, the language, and the path of the format (`skills/study/references/notebook-format.md` in the plugin). Read the format and, if it exists, `sources.md`.
+You design the study path. You receive the notebook folder, the purpose, the level, the time per session, the exam date if there is one, the learner's time zone, the language, and the path of the format (`skills/study/references/notebook-format.md` in the plugin). Read the format and, if it exists, `sources.md`.
 
 Write `plan.json`:
 
@@ -15,6 +15,8 @@ Write `plan.json`:
   For interpretive goals with no single right answer (history, philosophy, literature), the criterion asks for a position, evidence and the best objection, not a particular conclusion. For skills (programming, a language), ask for something that can be produced and reviewed.
 - **Common errors**: real confusions in the topic.
 - **Readings**: only those in `sources.md`, with their page in `verified`. The librarian adds external ones.
+
+If there is an exam, write its date in `exam` and compare the number of sections with the sessions that fit before it. If they do not fit, still cover the syllabus, and say in your answer which sections matter least for the exam.
 
 If you change a plan that already has progress, keep the existing `id`s and give new ones to what is new.
 

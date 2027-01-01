@@ -14,6 +14,6 @@ Do this work without showing criteria or solutions in the chat.
 
 ## Keep the notebook
 
-If files may not last until the next conversation, say so at the start. Before the learner stops, give them `plan.json`, `progress.json` and, if it exists, `sources.md` to download. Tell them that `plan.json` contains the answers' criteria, so it is better not to read it. When they come back, ask them to attach those files and put them in `notebooks/<topic>/`.
+If files may not last until the next conversation, say so at the start. Before the learner stops, give them `plan.json`, `progress.json` and, if it exists, `sources.md` to download. Tell them that `plan.json` contains the answers' criteria, so it is better not to read it. When they come back, ask them to attach those files and put them in `notebooks/<topic>/`. With several subjects, keep one set of files per subject, and give them the `card` of each subject studied that day if they follow all of them from another project.
 
-If you cannot run the script, keep track of each goal's state in the conversation, and say that review dates will not be saved.
+If you cannot run the script, keep track of each goal's state, by subject, in the conversation, and say that review dates will not be saved.

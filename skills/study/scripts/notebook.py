@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Progress of a study notebook. Uses only the standard library."""
+"""Progress of study notebooks, one per subject. Uses only the standard library."""
 
 import argparse
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo, available_timezones
 
+CARD = "socratic-notebook-card"
 YOUTUBE = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 INTERVALS = [1, 3, 7, 16, 35]
 STATES = {
@@ -42,6 +43,32 @@ def today_in(timezone, now=None):
     return now.astimezone(zone).date() if now else datetime.now(zone).date()
 
 
+def exam_date(exam):
+    try:
+        return date.fromisoformat(exam["date"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def count(n, noun):
+    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
+
+
+def exam_lines(exam, goals_left, today):
+    if not exam:
+        return []
+    days = (exam - today).days
+    if days < 0:
+        return [f"exam was {count(-days, 'day')} ago ({exam})"]
+    lines = ["exam is today" if days == 0 else f"exam in {count(days, 'day')} ({exam})"]
+    if goals_left and days > 7:
+        per_week = -(-goals_left * 7 // days)
+        lines.append(f"{count(goals_left, 'goal')} left, about {per_week} a week")
+    elif goals_left:
+        lines.append(f"{count(goals_left, 'goal')} left for this exam")
+    return lines
+
+
 def plan_errors(plan):
     if not isinstance(plan, dict):
         return ["the plan must be an object"]
@@ -54,6 +81,8 @@ def plan_errors(plan):
         known = available_timezones()
         if known and timezone not in known:
             errors.append(f"unknown 'timezone': {timezone} (use a name such as Europe/Paris)")
+    if plan.get("exam") is not None and exam_date(plan["exam"]) is None:
+        errors.append("'exam' needs a 'date' such as 2027-02-04")
     sections = plan.get("sections")
     if not isinstance(sections, list) or not sections:
         return errors + ["missing 'sections'"]
@@ -211,10 +240,34 @@ class Notebook:
         self.save()
         return None if is_last else self.sections[i + 1]
 
+    def card(self):
+        """What an overview needs, without criteria, answers or notes."""
+        section = self.sections[self.current_index()]
+        log = self.progress["log"]
+        exam = exam_date(self.plan.get("exam"))
+        return {
+            "type": CARD,
+            "topic": self.plan["topic"],
+            "exam": {"date": exam.isoformat()} if exam else None,
+            "timezone": self.plan.get("timezone"),
+            "archived": bool(self.plan.get("archived")),
+            "made": self.today.isoformat(),
+            "last_studied": log[-1]["date"] if log else None,
+            "section": f"{section['id']}. {section['title']}",
+            "finished": self.finished(),
+            "goals": len(self.goals),
+            "mastered": sum(self.goal_state(g) == "mastered" for g in self.goals),
+            "reviews": sorted(
+                p["review"] for i, p in self.progress["goals"].items()
+                if i in self.goals and p.get("review")
+            ),
+        }
+
     def summary(self):
         i = self.current_index()
         mastered = sum(self.goal_state(g) == "mastered" for g in self.goals)
         lines = [f"{self.plan['topic']}: {mastered} of {len(self.goals)} goals mastered"]
+        lines += exam_lines(exam_date(self.plan.get("exam")), len(self.goals) - mastered, self.today)
         finished = self.finished()
         if finished:
             lines.append("Reached the end of the plan")
@@ -232,6 +285,87 @@ class Notebook:
         return "\n".join(lines)
 
 
+def read_card(path):
+    card = read_json(path)
+    numbers = ("goals", "mastered")
+    if (
+        not isinstance(card, dict)
+        or card.get("type") != CARD
+        or not all(isinstance(card.get(k), int) for k in numbers)
+        or not all(isinstance(card.get(k), str) for k in ("topic", "section", "made"))
+        or not isinstance(card.get("reviews"), list)
+        or (card.get("exam") is not None and exam_date(card["exam"]) is None)
+    ):
+        raise NotebookError(f"{path} is not a notebook card")
+    return card
+
+
+def find_subjects(paths):
+    """Each path is a folder of notebooks, one notebook, or a card file."""
+    for path in map(Path, paths):
+        if path.is_file():
+            yield path
+        elif (path / "plan.json").is_file():
+            yield path
+        elif path.is_dir():
+            yield from sorted(p.parent for p in path.glob("*/plan.json"))
+            yield from sorted(path.glob("cards/*.json"))
+
+
+def overview(paths, today=None):
+    subjects, problems, archived, seen = [], [], 0, set()
+    for path in find_subjects(paths):
+        if path.resolve() in seen:
+            continue
+        seen.add(path.resolve())
+        try:
+            is_card = path.is_file()
+            card = read_card(path) if is_card else Notebook(path, today).card()
+            day = today or today_in(card.get("timezone"))
+        except (NotebookError, KeyError, TypeError, ValueError) as e:
+            problems.append(f"Could not read {path}: {e}")
+            continue
+        if card.get("archived"):
+            archived += 1
+            continue
+        subjects.append((card, day, is_card, path))
+
+    def order(subject):
+        card, day = subject[:2]
+        exam = exam_date(card.get("exam"))
+        if not exam:
+            return (1, 0, card["topic"])
+        days = (exam - day).days
+        return (0, days, card["topic"]) if days >= 0 else (2, -days, card["topic"])
+
+    lines = [count(len(subjects), "subject") if subjects else "No subjects found"]
+    if archived:
+        lines[0] += f", {archived} archived"
+    pressing = None
+    for card, day, is_card, path in sorted(subjects, key=order):
+        exam = exam_date(card.get("exam"))
+        left = card["goals"] - card["mastered"]
+        due = sum(r <= day.isoformat() for r in card["reviews"])
+        details = exam_lines(exam, left, day)
+        details.append(f"{card['mastered']} of {card['goals']} goals mastered")
+        if due:
+            details.append(f"{count(due, 'review')} due")
+        details.append("reached the end of the plan" if card.get("finished") else f"now in {card['section']}")
+        if card.get("last_studied"):
+            details.append(f"last studied on {card['last_studied']}")
+        details.append(f"card from {card['made']}: {path}" if is_card else f"folder: {path}")
+        lines += ["", card["topic"]] + [f"  {d}" for d in details]
+        if exam and exam >= day and left:
+            pace = left / max((exam - day).days, 1)
+            if pressing is None or pace > pressing[0]:
+                pressing = (pace, card["topic"])
+    if pressing and len(subjects) > 1:
+        lines += ["", f"Most pressing: {pressing[1]} (most goals left per day before its exam)"]
+    if problems:
+        lines += [""] + problems
+    return "\n".join(lines)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -244,12 +378,19 @@ def main(argv=None):
             command.add_argument("--note")
         if name == "advance":
             command.add_argument("--skip", action="store_true")
+    commands.add_parser("card").add_argument("folder")
+    commands.add_parser("overview").add_argument("paths", nargs="*", default=["notebooks"])
     args = parser.parse_args(argv)
 
     try:
+        if args.command == "overview":
+            print(overview(args.paths))
+            return 0
         notebook = Notebook(args.folder)
         if args.command == "validate":
             print(f"Valid plan: {len(notebook.sections)} sections, {len(notebook.goals)} goals")
+        elif args.command == "card":
+            print(json.dumps(notebook.card(), ensure_ascii=False, indent=2))
         elif args.command == "status":
             print(notebook.summary())
         elif args.command == "record":

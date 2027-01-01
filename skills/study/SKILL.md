@@ -1,7 +1,7 @@
 ---
 name: study
-description: Socratic tutor that works section by section. Use when someone wants to learn, study, review or prepare for an exam on any topic, continue a study notebook, or be asked questions instead of given the answer.
-argument-hint: "[topic | continue | review | progress]"
+description: Socratic tutor that works section by section. Use when someone wants to learn, study, review or prepare for an exam on any topic, continue a study notebook, see progress across several subjects and their exams, or be asked questions instead of given the answer.
+argument-hint: "[topic | continue [subject] | review [subject] | progress]"
 ---
 
 # Study by answering questions
@@ -22,7 +22,7 @@ If the learner explicitly asks for the solution, you need not exhaust the hints:
 
 ## Where everything is kept
 
-Each topic lives in `notebooks/<topic>/`, in the working folder:
+Each topic or subject has its own notebook in `notebooks/<topic>/`, in the working folder, with its own plan, progress and exam. Never mix two subjects in one notebook:
 
 | File | Contents | Written by |
 |---|---|---|
@@ -43,6 +43,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/notebook.py" status notebooks/<topic>
 | `record DIR GOAL RESULT [--note "..."]` | Result: `unaided`, `with_hints`, `missed` or `shown` |
 | `advance DIR [--skip]` | Moves to the next section |
 | `reviews DIR` | Goals to review today |
+| `overview [PATH ...]` | Every subject, nearest exam first. Without a path, it reads `notebooks/` |
+| `card DIR` | Prints a short progress card, to see this subject from another project |
 
 ## Agents
 
@@ -60,7 +62,7 @@ Criteria and solutions that an agent returns are for you. Do not copy them into 
 
 ## New topic
 
-1. Ask in a single message for whatever is missing: purpose (exam, curiosity, work), what they already know, time per session, time zone if you cannot tell it, and their own sources. This is the only time you ask several questions at once.
+1. Ask in a single message for whatever is missing: purpose (exam, curiosity, work), the exam date if there is one, what they already know, time per session, time zone if you cannot tell it, and their own sources. This is the only time you ask several questions at once.
 2. If there are sources, launch `source-reader`. Then `planner`, and then `librarian`.
 3. Run `validate`. Fix the plan until it passes.
 4. Show the map: sections with their goals, readings and videos, without `criterion`, `idea` or `common_errors`, which give conclusions away. Say which readings are unverified and which sections have no video. If the librarian brings unconfirmed candidates, present them as such: the learner can open them and tell you the channel and the instructor. Ask whether they want to change anything.
@@ -69,7 +71,7 @@ Criteria and solutions that an agent returns are for you. Do not copy them into 
    - If they still do not understand it, or do not know, record `missed` and **stop the diagnostic**: later questions build on this one. Say briefly that you have found the starting point, go to the first section with open goals, and begin with its first open goal and an easy question. Give the goals and reading in a line or two.
    - If the answer is wrong or partial, send it to `evaluator`, record the result and carry on.
 
-If an existing plan has no `timezone` and you know the learner's, add it to `plan.json`.
+If an existing plan has no `timezone` and you know the learner's, add it to `plan.json`. If its purpose is an exam and it has no `exam`, take the date from the purpose or ask for it once, and add it. Change `exam` whenever the learner gives a new date.
 
 ## Each section
 
@@ -89,5 +91,13 @@ Goals are suggested, not required. Say which ones are missing, what gap you see 
 ## Review and progress
 
 - **review**: run `reviews`, ask `evaluator` for one variant per goal and follow the check step. If they miss it, explore that goal again.
-- **progress**: run `status` and sum up in a few lines what they have mastered, what is missing and the next step.
-- **continue**, or no request: look in `notebooks/`. If there is one, resume it; if there are several, ask which; if there are none, start a new topic.
+- **progress**: with one subject, run `status` and sum up in a few lines what they have mastered, what is missing and the next step. With several, run `overview` and follow the next section.
+- **continue**, or no request: look in `notebooks/`. If there is one, resume it; if there are none, start a new topic. If there are several and the learner named one, resume that one; otherwise run `overview`, recommend one and ask which.
+
+## Several subjects
+
+Show `overview` as a short table: subject, days to the exam, goals mastered, reviews due and current section. Then recommend one subject for today and say why in a sentence, from the exam dates, the goals left and the reviews due. The learner chooses. The weekly pace is only arithmetic, since goals differ in size: do not present it as a prediction of the result.
+
+- Work on one subject at a time. To switch, record the goal you were on, and run `status` on the other notebook.
+- When an exam has passed, ask whether there is a resit or the subject is finished. For a resit, change the date. If it is finished, add `"archived": true` to its plan: it leaves the overview and keeps its files.
+- **Subjects in other projects.** Separate Claude projects do not share files. To see them together, run `card` in the project where the subject is studied and give the learner the output as a file. In the project that holds the overview, save it as `notebooks/cards/<subject>.json`, replacing the previous one. A card has no criteria, answers or notes. It does not update itself: say what date it is from, and offer a new one at the end of a session if the learner uses cards. If both notebooks are in folders you can reach, pass those paths to `overview` instead.

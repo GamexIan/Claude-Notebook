@@ -1,4 +1,6 @@
+import contextlib
 import copy
+import io
 import json
 import sys
 import tempfile
@@ -10,7 +12,7 @@ from zoneinfo import ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "skills/study/scripts"))
-from notebook import Notebook, NotebookError, plan_errors, today_in  # noqa: E402
+from notebook import Notebook, NotebookError, main, overview, plan_errors, today_in  # noqa: E402
 
 PLAN = {
     "topic": "T",
@@ -170,6 +172,117 @@ class NotebookTests(unittest.TestCase):
         self.assertTrue(plans)
         for path in plans:
             self.assertEqual(plan_errors(json.loads(path.read_text(encoding="utf-8"))), [])
+
+
+class SeveralSubjectsTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def add(self, name, **fields):
+        folder = self.root / name
+        folder.mkdir()
+        (folder / "plan.json").write_text(json.dumps({**PLAN, "topic": name, **fields}))
+        return folder
+
+    def overview(self, *paths, days=0):
+        return overview(paths or [self.root], TODAY + timedelta(days=days))
+
+    def test_progress_is_separate(self):
+        a, b = self.add("a"), self.add("b")
+        Notebook(a, TODAY).record("1.1", "unaided")
+        self.assertEqual(Notebook(a, TODAY).goal_state("1.1"), "mastered")
+        self.assertEqual(Notebook(b, TODAY).goal_state("1.1"), "not_started")
+
+    def test_orders_by_exam_and_puts_past_exams_last(self):
+        self.add("none")
+        self.add("past", exam={"date": "2025-12-20"})
+        self.add("late", exam={"date": "2026-02-01"})
+        self.add("soon", exam={"date": "2026-01-10"})
+        text = self.overview()
+        places = [text.index(f"\n{n}\n") for n in ("soon", "late", "none", "past")]
+        self.assertEqual(places, sorted(places))
+        self.assertIn("exam in 9 days", text)
+        self.assertIn("exam was 12 days ago", text)
+        self.assertIn("Most pressing: soon", text)
+
+    def test_most_pressing_depends_on_goals_left(self):
+        soon = self.add("soon", exam={"date": "2026-01-15"})
+        self.add("late", exam={"date": "2026-01-20"})
+        for g in ("1.1", "1.2"):
+            Notebook(soon, TODAY).record(g, "unaided")
+        self.assertIn("Most pressing: late", self.overview())
+
+    def test_pace(self):
+        folder = self.add("a", exam={"date": "2026-01-15"})
+        self.assertIn("3 goals left, about 2 a week", self.overview())
+        self.assertIn("3 goals left, about 2 a week", Notebook(folder, TODAY).summary())
+        self.assertIn("3 goals left for this exam", self.overview(days=10))
+        self.assertIn("exam is today", self.overview(days=14))
+
+    def test_reviews_due_in_each_subject(self):
+        folder = self.add("a")
+        self.add("b")
+        Notebook(folder, TODAY).record("1.1", "unaided")
+        self.assertNotIn("due", self.overview())
+        self.assertEqual(self.overview(days=1).count("1 review due"), 1)
+
+    def test_archived_subjects_are_only_counted(self):
+        self.add("a")
+        self.add("old", archived=True, exam={"date": "2026-01-02"})
+        text = self.overview()
+        self.assertNotIn("\nold\n", text)
+        self.assertIn("1 archived", text)
+
+    def test_broken_notebook_does_not_hide_the_others(self):
+        self.add("good")
+        self.add("bad", exam={"date": "February"})
+        text = self.overview()
+        self.assertIn("\ngood\n", text)
+        self.assertIn("Could not read", text)
+
+    def test_card_from_another_project(self):
+        folder = self.add("remote", exam={"date": "2026-01-15"})
+        Notebook(folder, TODAY).record("1.1", "unaided", "private note")
+        card = Notebook(folder, TODAY).card()
+        self.assertNotIn("criterion", json.dumps(card))
+        self.assertNotIn("private note", json.dumps(card))
+        here = self.root / "here"
+        (here / "cards").mkdir(parents=True)
+        (here / "cards/remote.json").write_text(json.dumps(card))
+        text = self.overview(here, days=1)
+        self.assertIn("1 of 3 goals mastered", text)
+        self.assertIn("1 review due", text)
+        self.assertIn("card from 2026-01-01", text)
+        (here / "cards/broken.json").write_text("{}")
+        self.assertIn("Could not read", self.overview(here))
+
+    def test_accepts_one_notebook_folder_or_a_card_file(self):
+        folder = self.add("a")
+        self.assertIn("\na\n", self.overview(folder))
+        path = self.root / "card.json"
+        path.write_text(json.dumps(Notebook(folder, TODAY).card()))
+        self.assertIn("\na\n", self.overview(path))
+
+    def test_nothing_found(self):
+        self.assertIn("No subjects", self.overview())
+        self.assertIn("No subjects", self.overview(self.root / "missing"))
+
+    def test_invalid_exam(self):
+        for exam in ("2026-01-10", {}, {"date": "10/01/2026"}, {"date": 5}):
+            self.assertEqual(len(plan_errors({**PLAN, "exam": exam})), 1, exam)
+
+    def test_plan_without_exam_keeps_its_status(self):
+        self.assertNotIn("xam", Notebook(self.add("a"), TODAY).summary())
+
+    def test_commands(self):
+        folder = self.add("a")
+        for args in (["overview", str(self.root)], ["card", str(folder)]):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(args), 0)
+            self.assertIn("a", out.getvalue())
 
 
 if __name__ == "__main__":

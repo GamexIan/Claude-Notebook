@@ -4,7 +4,7 @@ Socratic Notebook turns Claude into a tutor that teaches by asking. You choose a
 
 ## What a study path looks like
 
-1. **You set the topic.** You say why you are studying it, what you already know, how much time you have, and share any PDFs or notes.
+1. **You set the topic.** You say why you are studying it, the exam date if there is one, what you already know, how much time you have, and share any PDFs or notes.
 2. **You get a map.** The topic is divided into sections. Each has goals, readings with the exact chapter or page, and university lectures on YouTube when a verified one exists. You can change the map.
 3. **A short diagnostic** finds what you already know, so you do not repeat it. If you do not understand a question, the tutor rewords it; if you still do not know, the diagnostic stops there and you start studying.
 4. **You work through each section by answering.** If you get stuck, you receive hints that help a little more each time. If you ask for the solution, you first see a similar example; if you still want it, the tutor shows it, but that goal does not count as mastered.
@@ -14,6 +14,12 @@ Socratic Notebook turns Claude into a tutor that teaches by asking. You choose a
 ## Goals are suggested
 
 If you have not met every goal, the tutor tells you what is missing and what to reread, and recommends staying a little longer. You can move on anyway. Those goals stay open, and you can return to them.
+
+## Several subjects, each with its exam
+
+Each subject keeps its own plan, progress and exam date. The overview lists them with the nearest exam first: days left, goals mastered, goals left per week, reviews due and current section. The tutor suggests which one to study today, and you choose. The weekly pace is simple arithmetic, not a prediction of your result.
+
+A subject studied in another Claude project can appear in the overview through a progress card, a small file without answers. It shows the date it was made, and you replace it to update it.
 
 ## Who does what
 
